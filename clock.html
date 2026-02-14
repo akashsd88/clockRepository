@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Clock</title>
+</head>
+<body>
+
+<h2>🕒 Digital Clock</h2>
+
+<h1 id="clock"></h1>
+
+<script>
+function showTime() {
+    let date = new Date();
+
+    let h = date.getHours();
+    let m = date.getMinutes();
+    let s = date.getSeconds();
+
+    // Add zero if number < 10
+    if (h < 10) h = "0" + h;
+    if (m < 10) m = "0" + m;
+    if (s < 10) s = "0" + s;
+
+    let time = h + ":" + m + ":" + s;
+
+    document.getElementById("clock").innerText = time;
+}
+
+// Update every 1 second
+setInterval(showTime, 1000);
+
+showTime();
+</script>
+
+</body>
